@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devilutionx-save-inspector"
+dynamic = ["version"]
+description = "Read-only character and stash inspection for DevilutionX save files"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2",
+    "ruff>=0.11",
+    "twine>=6",
+]
+
+[project.scripts]
+devxsave = "devxsave.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/ArtemKiyashko/devilutionx-save-inspector"
+Repository = "https://github.com/ArtemKiyashko/devilutionx-save-inspector"
+Issues = "https://github.com/ArtemKiyashko/devilutionx-save-inspector/issues"
+
+[tool.setuptools]
+packages = ["devxsave"]
+
+[tool.setuptools.dynamic]
+version = { attr = "devxsave.__version__" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
